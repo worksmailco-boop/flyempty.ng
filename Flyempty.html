@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlyEmpty.ng — Fly Private for Less. Verified Empty Leg Deals.</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --deep-navy: #060E1A;
+      --navy: #0A1628;
+      --royal-blue: #0F2140;
+      --gold: #C8963E;
+      --gold-light: #E5B867;
+      --gold-pale: #F5E6CC;
+      --white: #FFFFFF;
+      --off-white: #F8F6F3;
+      --gray-100: #F0EDE8;
+      --gray-200: #D4CFC8;
+      --gray-400: #8A8478;
+      --gray-600: #5A5550;
+      --gray-800: #2D2A26;
+      --success: #2D6A4F;
+      --danger: #B91C1C;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+      --shadow-md: 0 4px 20px rgba(0,0,0,0.12);
+      --shadow-lg: 0 20px 60px rgba(0,0,0,0.2);
+      --shadow-gold: 0 4px 30px rgba(200,150,62,0.25);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+      --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1.2);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--off-white);
+      color: var(--gray-800);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ========== NAVIGATION ========== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 1rem 2rem;
+      transition: var(--transition);
+      background: transparent;
+    }
+
+    .navbar.scrolled {
+      background: rgba(10, 22, 40, 0.95);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: var(--shadow-md);
+      padding: 0.7rem 2rem;
+    }
+
+    .navbar .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      color: var(--deep-navy);
+      font-weight: 900;
+      box-shadow: var(--shadow-gold);
+    }
+
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -0.5px;
+    }
+
+    .logo-text span {
+      color: var(--gold-light);
+    }
+
+    .navbar.scrolled .logo-text {
+      color: var(--white);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-light);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gold-light);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .btn-nav {
+      background: var(--gold);
+      color: var(--deep-navy) !important;
+      padding: 0.65rem 1.6rem;
+      border-radius: 50px;
+      font-weight: 700 !important;
+      transition: var(--transition);
+      text-decoration: none;
+      font-size: 0.9rem;
+      box-shadow: 0 2px 15px rgba(200,150,62,0.3);
+    }
+
+    .btn-nav:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-gold);
+    }
+
+    .btn-nav::after {
+      display: none !important;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* ========== HERO SECTION ========== */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(160deg, var(--deep-navy) 0%, var(--navy) 40%, var(--royal-blue) 100%);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -30%;
+      right: -15%;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(200,150,62,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -20%;
+      left: -10%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(200,150,62,0.08) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(200,150,62,0.12);
+      border: 1px solid rgba(200,150,62,0.3);
+      color: var(--gold-light);
+      padding: 0.5rem 1.2rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      animation: fadeInUp 0.8s ease;
+    }
+
+    .hero-badge i {
+      font-size: 0.7rem;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.8rem;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+      letter-spacing: -1px;
+      animation: fadeInUp 0.8s ease 0.1s both;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 2.5rem;
+      max-width: 480px;
+      animation: fadeInUp 0.8s ease 0.2s both;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-bottom: 2.5rem;
+      animation: fadeInUp 0.8s ease 0.3s both;
+    }
+
+    .hero-stat h3 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+
+    .hero-stat p {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.5);
+      margin: 0;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      animation: fadeInUp 0.8s ease 0.4s both;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--deep-navy);
+      padding: 1rem 2.2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: var(--transition);
+      box-shadow: var(--shadow-gold);
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 40px rgba(200,150,62,0.4);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--white);
+      padding: 1rem 2.2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: var(--transition);
+      border: 2px solid rgba(255,255,255,0.25);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--white);
+      background: rgba(255,255,255,0.06);
+      transform: translateY(-3px);
+    }
+
+    .hero-visual {
+      position: relative;
+      animation: fadeInUp 0.8s ease 0.3s both;
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+      position: relative;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .hero-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-card-badge {
+      background: var(--success);
+      color: white;
+      padding: 0.3rem 0.8rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .hero-card-badge i {
+      font-size: 0.5rem;
+    }
+
+    .hero-flight-route {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+      padding: 1.2rem;
+      background: rgba(255,255,255,0.03);
+      border-radius: var(--radius-md);
+    }
+
+    .hero-airport-code {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--white);
+    }
+
+    .hero-airport-city {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .hero-route-line {
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(200,150,62,0.3), rgba(200,150,62,0.8), rgba(200,150,62,0.3));
+      position: relative;
+    }
+
+    .hero-route-line::after {
+      content: '✈';
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.2rem;
+      color: var(--gold-light);
+    }
+
+    .hero-flight-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .hero-flight-detail {
+      text-align: center;
+    }
+
+    .hero-flight-detail-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 0.3rem;
+    }
+
+    .hero-flight-detail-value {
+      font-weight: 700;
+      color: var(--white);
+      font-size: 0.95rem;
+    }
+
+    .hero-price-tag {
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1.2rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .hero-price {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+
+    .hero-price small {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: rgba(255,255,255,0.5);
+      display: block;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ========== SEARCH SECTION ========== */
+    .search-section {
+      background: var(--white);
+      margin-top: -60px;
+      position: relative;
+      z-index: 10;
+      border-radius: var(--radius-xl);
+      max-width: 1100px;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: var(--shadow-lg);
+      padding: 1.8rem 2rem;
+    }
+
+    .search-section .container {
+      max-width: 1100px;
+    }
+
+    .search-form {
+      display: grid;
+      grid-template-columns: 1.5fr 1.5fr 1fr 1fr auto;
+      gap: 1rem;
+      align-items: end;
+    }
+
+    .search-field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gray-600);
+      margin-bottom: 0.4rem;
+    }
+
+    .search-field input,
+    .search-field select {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: 2px solid var(--gray-100);
+      border-radius: var(--radius-sm);
+      font-size: 1rem;
+      font-family: 'Inter', sans-serif;
+      transition: var(--transition);
+      background: var(--off-white);
+      color: var(--gray-800);
+    }
+
+    .search-field input:focus,
+    .search-field select:focus {
+      outline: none;
+      border-color: var(--gold);
+      background: var(--white);
+      box-shadow: 0 0 0 4px rgba(200,150,62,0.08);
+    }
+
+    .search-field input::placeholder {
+      color: var(--gray-400);
+    }
+
+    .btn-search {
+      background: var(--deep-navy);
+      color: var(--white);
+      padding: 0.95rem 1.8rem;
+      border: none;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-search:hover {
+      background: #1a2f50;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* ========== DEALS SECTION ========== */
+    .deals-section {
+      padding: 6rem 2rem;
+      background: var(--off-white);
+    }
+
+    .deals-section .container {
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-tag {
+      display: inline-block;
+      background: rgba(200,150,62,0.1);
+      color: var(--gold);
+      padding: 0.4rem 1.2rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 1rem;
+    }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--deep-navy);
+      margin-bottom: 0.8rem;
+    }
+
+    .section-header p {
+      color: var(--gray-600);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .deals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .deal-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--gray-100);
+    }
+
+    .deal-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: transparent;
+    }
+
+    .deal-card-top {
+      padding: 1.5rem;
+      background: linear-gradient(135deg, var(--deep-navy), var(--royal-blue));
+      color: var(--white);
+    }
+
+    .deal-card-route {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .deal-card-code {
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+
+    .deal-card-arrow {
+      flex: 1;
+      text-align: center;
+      color: var(--gold-light);
+    }
+
+    .deal-card-badge {
+      display: inline-block;
+      background: var(--danger);
+      color: white;
+      padding: 0.25rem 0.7rem;
+      border-radius: 50px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .deal-card-body {
+      padding: 1.5rem;
+    }
+
+    .deal-card-details {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 1.2rem;
+      font-size: 0.9rem;
+      color: var(--gray-600);
+    }
+
+    .deal-card-details i {
+      color: var(--gold);
+      margin-right: 0.3rem;
+    }
+
+    .deal-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--gray-100);
+    }
+
+    .deal-card-price {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--deep-navy);
+    }
+
+    .deal-card-price small {
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--gray-400);
+      display: block;
+    }
+
+    .btn-deal {
+      background: var(--deep-navy);
+      color: var(--white);
+      padding: 0.6rem 1.4rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-decoration: none;
+      transition: var(--transition);
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-deal:hover {
+      background: var(--gold);
+      color: var(--deep-navy);
+    }
+
+    /* ========== HOW IT WORKS ========== */
+    .how-section {
+      padding: 6rem 2rem;
+      background: var(--white);
+    }
+
+    .how-section .container {
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .step-card {
+      text-align: center;
+      padding: 2.5rem 2rem;
+      background: var(--off-white);
+      border-radius: var(--radius-lg);
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .step-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .step-number {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--deep-navy);
+      margin: 0 auto 1.5rem;
+      box-shadow: var(--shadow-gold);
+    }
+
+    .step-card h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--deep-navy);
+      margin-bottom: 0.8rem;
+    }
+
+    .step-card p {
+      color: var(--gray-600);
+      font-size: 0.95rem;
+    }
+
+    /* ========== TRUST SECTION ========== */
+    .trust-section {
+      padding: 6rem 2rem;
+      background: var(--deep-navy);
+      color: var(--white);
+    }
+
+    .trust-section .container {
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .trust-card {
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .trust-icon {
+      font-size: 2.5rem;
+      color: var(--gold-light);
+      margin-bottom: 1rem;
+    }
+
+    .trust-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .trust-card p {
+      color: rgba(255,255,255,0.6);
+      font-size: 0.9rem;
+    }
+
+    /* ========== CTA SECTION ========== */
+    .cta-section {
+      padding: 6rem 2rem;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      text-align: center;
+      color: var(--deep-navy);
+    }
+
+    .cta-section .container {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .cta-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+
+    .cta-section p {
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+      opacity: 0.85;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-cta-primary {
+      background: var(--deep-navy);
+      color: var(--gold-light);
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 1.05rem;
+      transition: var(--transition);
+    }
+
+    .btn-cta-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(10,22,40,0.3);
+    }
+
+    .btn-cta-secondary {
+      background: transparent;
+      color: var(--deep-navy);
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 1.05rem;
+      transition: var(--transition);
+      border: 2px solid var(--deep-navy);
+    }
+
+    .btn-cta-secondary:hover {
+      background: var(--deep-navy);
+      color: var(--gold-light);
+    }
+
+    /* ========== FOOTER ========== */
+    .footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.6);
+      padding: 4rem 2rem 2rem;
+    }
+
+    .footer .container {
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer h4 {
+      color: var(--white);
+      margin-bottom: 1.2rem;
+      font-size: 1rem;
+    }
+
+    .footer p {
+      font-size: 0.9rem;
+      line-height: 1.8;
+    }
+
+    .footer ul {
+      list-style: none;
+    }
+
+    .footer ul li {
+      margin-bottom: 0.7rem;
+    }
+
+    .footer ul li a {
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+
+    .footer ul li a:hover {
+      color: var(--gold-light);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 1024px) {
+      .hero .container {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 3rem;
+        padding-top: 6rem;
+      }
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+      .hero p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .hero-stats {
+        justify-content: center;
+      }
+      .hero-buttons {
+        justify-content: center;
+      }
+      .hero-visual {
+        max-width: 500px;
+        margin: 0 auto;
+      }
+      .search-form {
+        grid-template-columns: 1fr 1fr;
+      }
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+      .trust-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: block;
+      }
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      .deals-grid {
+        grid-template-columns: 1fr;
+      }
+      .search-form {
+        grid-template-columns: 1fr;
+      }
+      .trust-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="#" class="logo">
+        <div class="logo-icon">✈</div>
+        <div class="logo-text">Fly<span>Empty</span>.ng</div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#deals">Today's Deals</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#trust">Why Trust Us</a></li>
+        <li><a href="#">For Operators</a></li>
+        <li><a href="#" class="btn-nav">Sign In</a></li>
+      </ul>
+      <button class="mobile-menu-btn" id="mobileMenuBtn">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <i class="fas fa-circle"></i> Live Deals Available Now
+        </div>
+        <h1>Fly Private for <span>Up to 75% Less</span></h1>
+        <p>Book last‑minute empty leg flights from NCAA‑verified operators. Transparent pricing. Instant confirmation. The smart way to fly private in Nigeria.</p>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <h3>50+</h3>
+            <p>Verified Operators</p>
+          </div>
+          <div class="hero-stat">
+            <h3>₦750K</h3>
+            <p>Starting Price/Seat</p>
+          </div>
+          <div class="hero-stat">
+            <h3>24/7</h3>
+            <p>Instant Booking</p>
+          </div>
+        </div>
+        <div class="hero-buttons">
+          <a href="#deals" class="btn-primary">
+            <i class="fas fa-search"></i> Find Empty Legs
+          </a>
+          <a href="#how" class="btn-secondary">
+            <i class="fas fa-play"></i> How It Works
+          </a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card">
+          <div class="hero-card-header">
+            <div style="color:white; font-weight:700;">🔥 Hot Deal</div>
+            <div class="hero-card-badge">
+              <i class="fas fa-circle"></i> LIVE
+            </div>
+          </div>
+          <div class="hero-flight-route">
+            <div>
+              <div class="hero-airport-code">LOS</div>
+              <div class="hero-airport-city">Lagos</div>
+            </div>
+            <div class="hero-route-line"></div>
+            <div>
+              <div class="hero-airport-code">ABV</div>
+              <div class="hero-airport-city">Abuja</div>
+            </div>
+          </div>
+          <div class="hero-flight-details">
+            <div class="hero-flight-detail">
+              <div class="hero-flight-detail-label">Date</div>
+              <div class="hero-flight-detail-value">Jun 15, 2026</div>
+            </div>
+            <div class="hero-flight-detail">
+              <div class="hero-flight-detail-label">Aircraft</div>
+              <div class="hero-flight-detail-value">Citation XLS</div>
+            </div>
+            <div class="hero-flight-detail">
+              <div class="hero-flight-detail-label">Seats Left</div>
+              <div class="hero-flight-detail-value">4 of 6</div>
+            </div>
+          </div>
+          <div class="hero-price-tag">
+            <div>
+              <div class="hero-price">₦750,000<small>per seat</small></div>
+            </div>
+            <a href="#" class="btn-primary" style="padding:0.7rem 1.5rem; font-size:0.9rem;">Book Now →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEARCH SECTION -->
+  <section class="search-section" id="search">
+    <div class="container">
+      <div class="search-form">
+        <div class="search-field">
+          <label>From</label>
+          <select>
+            <option>Lagos (LOS)</option>
+            <option>Abuja (ABV)</option>
+            <option>Port Harcourt (PHC)</option>
+            <option>Kano (KAN)</option>
+            <option>Asaba (ABB)</option>
+            <option>Owerri (QOW)</option>
+          </select>
+        </div>
+        <div class="search-field">
+          <label>To</label>
+          <select>
+            <option>Abuja (ABV)</option>
+            <option>Lagos (LOS)</option>
+            <option>Port Harcourt (PHC)</option>
+            <option>Kano (KAN)</option>
+            <option>Asaba (ABB)</option>
+            <option>Owerri (QOW)</option>
+          </select>
+        </div>
+        <div class="search-field">
+          <label>Date</label>
+          <input type="date" value="2026-06-15">
+        </div>
+        <div class="search-field">
+          <label>Seats</label>
+          <select>
+            <option>1 Seat</option>
+            <option>2 Seats</option>
+            <option>3 Seats</option>
+            <option>4 Seats</option>
+            <option>5+ Seats</option>
+          </select>
+        </div>
+        <button class="btn-search">
+          <i class="fas fa-search"></i> Search
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEALS SECTION -->
+  <section class="deals-section" id="deals">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">🔥 Live Empty Legs</div>
+        <h2>Today's Best Deals</h2>
+        <p>Real‑time listings from verified NCAA operators. Prices update live. Book before they're gone.</p>
+      </div>
+      <div class="deals-grid">
+
+        <!-- Deal Card 1 -->
+        <div class="deal-card">
+          <div class="deal-card-top">
+            <div class="deal-card-route">
+              <div class="deal-card-code">LOS</div>
+              <div class="deal-card-arrow"><i class="fas fa-plane"></i></div>
+              <div class="deal-card-code">ABV</div>
+            </div>
+            <span class="deal-card-badge">50% OFF</span>
+          </div>
+          <div class="deal-card-body">
+            <div class="deal-card-details">
+              <span><i class="far fa-calendar"></i> Jun 16, 2026</span>
+              <span><i class="far fa-clock"></i> 08:00 AM</span>
+              <span><i class="fas fa-plane"></i> Citation XLS</span>
+            </div>
+            <div class="deal-card-details">
+              <span><i class="fas fa-user"></i> 5 seats left</span>
+              <span><i class="fas fa-shield-alt"></i> NCAA Verified</span>
+            </div>
+            <div class="deal-card-footer">
+              <div>
+                <div class="deal-card-price">₦680,000<small>/seat</small></div>
+              </div>
+              <a href="#" class="btn-deal">Book Now</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Deal Card 2 -->
+        <div class="deal-card">
+          <div class="deal-card-top">
+            <div class="deal-card-route">
+              <div class="deal-card-code">ABV</div>
+              <div class="deal-card-arrow"><i class="fas fa-plane"></i></div>
+              <div class="deal-card-code">PHC</div>
+            </div>
+            <span class="deal-card-badge">60% OFF</span>
+          </div>
+          <div class="deal-card-body">
+            <div class="deal-card-details">
+              <span><i class="far fa-calendar"></i> Jun 17, 2026</span>
+              <span><i class="far fa-clock"></i> 02:30 PM</span>
+              <span><i class="fas fa-plane"></i> Challenger 604</span>
+            </div>
+            <div class="deal-card-details">
+              <span><i class="fas fa-user"></i> 3 seats left</span>
+              <span><i class="fas fa-shield-alt"></i> NCAA Verified</span>
+            </div>
+            <div class="deal-card-footer">
+              <div>
+                <div class="deal-card-price">₦890,000<small>/seat</small></div>
+              </div>
+              <a href="#" class="btn-deal">Book Now</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Deal Card 3 -->
+        <div class="deal-card">
+          <div class="deal-card-top">
+            <div class="deal-card-route">
+              <div class="deal-card-code">LOS</div>
+              <div class="deal-card-arrow"><i class="fas fa-plane"></i></div>
+              <div class="deal-card-code">KAN</div>
+            </div>
+            <span class="deal-card-badge">55% OFF</span>
+          </div>
+          <div class="deal-card-body">
+            <div class="deal-card-details">
+              <span><i class="far fa-calendar"></i> Jun 18, 2026</span>
+              <span><i class="far fa-clock"></i> 10:15 AM</span>
+              <span><i class="fas fa-plane"></i> Hawker 800XP</span>
+            </div>
+            <div class="deal-card-details">
+              <span><i class="fas fa-user"></i> 6 seats left</span>
+              <span><i class="fas fa-shield-alt"></i> NCAA Verified</span>
+            </div>
+            <div class="deal-card-footer">
+              <div>
+                <div class="deal-card-price">₦1,050,000<small>/seat</small></div>
+              </div>
+              <a href="#" class="btn-deal">Book Now</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-section" id="how">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Simple Process</div>
+        <h2>How FlyEmpty.ng Works</h2>
+        <p>Three simple steps to fly private at a fraction of the cost.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <h3>Search Empty Legs</h3>
+          <p>Browse live empty leg flights from verified NCAA operators. Filter by route, date, and seats.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <h3>Book Instantly</h3>
+          <p>Secure your seat in 60 seconds. Transparent all‑inclusive pricing. No hidden fees.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <h3>Fly Private</h3>
+          <p>Arrive at the private terminal, skip the queues, and enjoy the luxury of private aviation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST SECTION -->
+  <section class="trust-section" id="trust">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag" style="background:rgba(200,150,62,0.2); color:var(--gold-light);">Safety & Trust</div>
+        <h2 style="color:var(--white);">Why Fly With Confidence</h2>
+        <p style="color:rgba(255,255,255,0.6);">Every operator on our platform is rigorously vetted.</p>
+      </div>
+      <div class="trust-grid">
+        <div class="trust-card">
+          <div class="trust-icon"><i class="fas fa-certificate"></i></div>
+          <h3>NCAA Verified</h3>
+          <p>Only operators with valid Air Operator Certificates are listed. No exceptions.</p>
+        </div>
+        <div class="trust-card">
+          <div class="trust-icon"><i class="fas fa-shield-alt"></i></div>
+          <h3>Safety First</h3>
+          <p>We exclude illegal charters. Your safety is our highest priority.</p>
+        </div>
+        <div class="trust-card">
+          <div class="trust-icon"><i class="fas fa-tag"></i></div>
+          <h3>Transparent Pricing</h3>
+          <p>All‑inclusive prices. What you see is what you pay. No hidden charges.</p>
+        </div>
+        <div class="trust-card">
+          <div class="trust-icon"><i class="fas fa-headset"></i></div>
+          <h3>24/7 Support</h3>
+          <p>Dedicated support team available around the clock for any questions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA SECTION -->
+  <section class="cta-section">
+    <div class="container">
+      <h2>Ready to Fly Private for Less?</h2>
+      <p>Join thousands of smart travelers who've discovered the empty leg advantage. Sign up and get instant alerts when new deals drop on your favourite routes.</p>
+      <div class="cta-buttons">
+        <a href="#" class="btn-cta-primary">Get Started Free</a>
+        <a href="#" class="btn-cta-secondary">Browse All Deals</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:1rem;">
+            <div class="logo-icon" style="width:36px;height:36px;font-size:1rem;">✈</div>
+            <span style="font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:700; color:white;">Fly<span style="color:var(--gold-light);">Empty</span>.ng</span>
+          </div>
+          <p>Nigeria's first transparent empty leg marketplace. Connecting verified operators with smart travelers. Fly private. Pay less. No compromise.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#">Today's Deals</a></li>
+            <li><a href="#">How It Works</a></li>
+            <li><a href="#">For Operators</a></li>
+            <li><a href="#">Safety & Compliance</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Popular Routes</h4>
+          <ul>
+            <li><a href="#">Lagos → Abuja</a></li>
+            <li><a href="#">Abuja → Port Harcourt</a></li>
+            <li><a href="#">Lagos → Kano</a></li>
+            <li><a href="#">Abuja → Asaba</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:hello@flyempty.ng">hello@flyempty.ng</a></li>
+            <li><a href="#">Lagos, Nigeria</a></li>
+            <li><a href="#">Operator Partnerships</a></li>
+            <li><a href="#">OTA API Access</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 FlyEmpty.ng. All rights reserved. Empty Legs, Full Possibilities.</p>
+        <p>
+          <a href="#" style="color:rgba(255,255,255,0.4); text-decoration:none;">Privacy Policy</a> &nbsp;·&nbsp;
+          <a href="#" style="color:rgba(255,255,255,0.4); text-decoration:none;">Terms of Service</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Mobile menu toggle (placeholder)
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      alert('Mobile menu — to be implemented with full navigation');
+    });
+  </script>
+
+</body>
+</html>
